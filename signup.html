@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>signup</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f6f9;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    form {
+      width: 360px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: royalblue;
+    }
+
+    button {
+      padding: 10px;
+      background: royalblue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0047d4;
+    }
+  </style>
+  <body>
+    <form action="">
+      <label for="">name :</label>
+      <input type="text" class="name" required autocomplete="new-password" />
+      <label for="">email :</label>
+      <input type="email" class="email" required autocomplete="new-password" />
+      <label for="">password :</label>
+      <input
+        type="password"
+        class="password"
+        required
+        autocomplete="new-password"
+      />
+      <button>submit</button>
+    </form>
+
+    <script>
+      let name = document.querySelector(".name");
+      let email = document.querySelector(".email");
+      let password = document.querySelector(".password");
+      let button = document.querySelector("button");
+      let form = document.querySelector("form");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (name.value.trim() == "") {
+          return alert("Enter Name");
+        }
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value)) {
+          return alert("Invalid Email");
+        }
+        if (password.value.length < 6) {
+          return alert("Password must contain at least 6 characters");
+        }
+
+        let obj = {
+          name: name.value,
+          email: email.value,
+          password: password.value,
+        };
+        fetch("http://127.0.0.1:5000/users/post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            alert(data.message);
+            if (data.success) {
+              window.location.href = "./login.html";
+            }
+          });
+      });
+    </script>
+  </body>
+</html>

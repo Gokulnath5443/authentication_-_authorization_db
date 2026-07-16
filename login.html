@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+form,
+.roleContainer {
+    width: 350px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.2);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.roleContainer {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: royalblue;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: blue;
+}
+
+a {
+    text-decoration: none;
+    text-align: center;
+}
+
+p {
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+    
+    <div class="roleContainer">
+        <p></p>
+        <a href="./login.html"><button class="back">back</button></a>
+    </div>
+    <form action="">
+        
+        <label for="">email :</label>
+        <input type="email" class="email" autocomplete="new-password" required>
+        <label for="">password :</label>
+        <input type="password" class="password" autocomplete="new-password" required>
+        <button class="submit">submit</button>
+        <a href="./signup.html">signup</a>
+    </form>
+
+    <script>
+        let roleContainer=document.querySelector(".roleContainer")
+        let email=document.querySelector(".email")
+        let password=document.querySelector(".password")
+        let button=document.querySelector(".back")
+        let form=document.querySelector("form")
+        let para=document.querySelector("p")
+
+
+
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailRegex.test(email.value)){
+                return alert ("Invalid Email")
+            }
+
+            let obj={
+                email:email.value,
+                password:password.value
+            }
+            fetch("http://127.0.0.1:5000/post/user/login",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(obj)
+
+            })
+            .then((res)=>res.json())
+            .then((data)=>{
+                console.log(data);
+                 console.log(data.success);
+                 if (data.success==true){
+                    alert(data.message)
+                    roleContainer.style.display="flex"
+                    form.style.display="none"
+                    para.innerHTML=`your role :${data.role}`
+                      email.value = "";
+                         password.value = "";
+                 }
+                 else{
+                    alert(data.message)
+                    return
+                 }
+                
+            })
+        })
+
+
+    </script>
+</body>
+</html>
